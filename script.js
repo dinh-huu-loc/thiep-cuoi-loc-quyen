@@ -28,13 +28,13 @@ form.addEventListener("submit", async e => {
 // const audio = document.getElementById("music");
 // const musicBtn = document.getElementById("musicButton");
 
-let playing = false;
-let userPaused = false;
+// let playing = false;
+// let userPaused = false;
 
 // Cập nhật nút nhạc
-function updateButton() {
-    musicBtn.textContent = playing ? "Ⅱ" : "♫";
-}
+// function updateButton() {
+//     musicBtn.textContent = playing ? "Ⅱ" : "♫";
+// }
 
 // Tự phát nhạc
 // async function autoPlayMusic() {
@@ -124,44 +124,38 @@ if (reduceMotion || !("IntersectionObserver" in window)) {
 // });
 
 // Click mở thiệp
+
 const openingScreen = document.getElementById("openingScreen");
 const openInvitation = document.getElementById("openInvitation");
-
-// Lấy nhạc nền và nút điều khiển nhạc
 const audio = document.getElementById("music");
 const musicBtn = document.getElementById("musicButton");
 
-// let playing = false;
+let playing = false;
 
 openInvitation.addEventListener("click", async () => {
 
-    // 1. Mở thiệp
+    // Mở thiệp
     window.scrollTo({ top: 0, behavior: "instant" });
     openingScreen.classList.add("is-opening");
     document.body.classList.remove("invitation-closed");
     openInvitation.disabled = true;
 
-    // 2. Phát nhạc ngay khi khách chạm mở thiệp
-    if (audio) {
-        audio.volume = 0.5;
-        audio.loop = true;
+    // Phát nhạc ngay khi chạm mở thiệp
+    audio.volume = 0.5;
+    audio.loop = true;
 
-        try {
-            await audio.play();
-            playing = true;
+    try {
+        await audio.play();
+        playing = true;
 
-            if (musicBtn) {
-                musicBtn.textContent = "Ⅱ";
-            }
+        if (musicBtn) musicBtn.textContent = "Ⅱ";
 
-            console.log("Nhạc cưới đang phát");
-        } catch (error) {
-            playing = false;
-            console.log("Không thể phát nhạc:", error);
-        }
+        console.log("Nhạc cưới đang phát");
+    } catch (error) {
+        console.log("Không thể phát nhạc:", error);
     }
 
-    // 3. Hoàn tất hiệu ứng mở thiệp
+    // Hoàn tất hiệu ứng mở thiệp
     window.setTimeout(() => {
         openingScreen.hidden = true;
 
