@@ -25,8 +25,8 @@ form.addEventListener("submit", async e => {
 // musicBtn.addEventListener("click", async () => { try { if (playing) { audio.pause(); musicBtn.textContent = "♫" } else { await audio.play(); musicBtn.textContent = "Ⅱ" } playing = !playing } catch (e) { alert("Thêm file assets/wedding.mp3 để bật nhạc nền.") } });
 
 // Nhạc nền thiệp cưới
-const audio = document.getElementById("music");
-const musicBtn = document.getElementById("musicButton");
+// const audio = document.getElementById("music");
+// const musicBtn = document.getElementById("musicButton");
 
 let playing = false;
 let userPaused = false;
@@ -37,24 +37,24 @@ function updateButton() {
 }
 
 // Tự phát nhạc
-async function autoPlayMusic() {
-    try {
-        audio.volume = 0.5;
-        audio.loop = true;
+// async function autoPlayMusic() {
+//     try {
+//         audio.volume = 0.5;
+//         audio.loop = true;
 
-        await audio.play();
+//         await audio.play();
 
-        playing = true;
-        updateButton();
+//         playing = true;
+//         updateButton();
 
-        console.log("Nhạc đang phát");
-    } catch (error) {
-        playing = false;
-        updateButton();
+//         console.log("Nhạc đang phát");
+//     } catch (error) {
+//         playing = false;
+//         updateButton();
 
-        console.log("Trình duyệt đã chặn tự động phát nhạc");
-    }
-}
+//         console.log("Trình duyệt đã chặn tự động phát nhạc");
+//     }
+// }
 
 // Khi khách bấm nút nhạc
 // musicBtn.addEventListener("click", async () => {
@@ -71,11 +71,11 @@ async function autoPlayMusic() {
 // });
 
 // Thử phát ngay khi trang tải xong
-if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", autoPlayMusic);
-} else {
-    autoPlayMusic();
-}
+// if (document.readyState === "loading") {
+//     document.addEventListener("DOMContentLoaded", autoPlayMusic);
+// } else {
+//     autoPlayMusic();
+// }
 
 // Hiện dần nội dung khi khách cuộn đến từng phần.
 const revealTargets = document.querySelectorAll(
@@ -108,18 +108,66 @@ if (reduceMotion || !("IntersectionObserver" in window)) {
     });
 }
 
+// const openingScreen = document.getElementById("openingScreen");
+// const openInvitation = document.getElementById("openInvitation");
+
+// openInvitation.addEventListener("click", () => {
+//     window.scrollTo({ top: 0, behavior: "instant" });
+//     openingScreen.classList.add("is-opening");
+//     document.body.classList.remove("invitation-closed");
+//     openInvitation.disabled = true;
+
+//     window.setTimeout(() => {
+//         openingScreen.hidden = true;
+//         document.querySelector(".cover .btn").focus({ preventScroll: true });
+//     }, reduceMotion ? 0 : 650);
+// });
+
+// Click mở thiệp
 const openingScreen = document.getElementById("openingScreen");
 const openInvitation = document.getElementById("openInvitation");
 
-openInvitation.addEventListener("click", () => {
+// Lấy nhạc nền và nút điều khiển nhạc
+const audio = document.getElementById("music");
+const musicBtn = document.getElementById("musicButton");
+
+// let playing = false;
+
+openInvitation.addEventListener("click", async () => {
+
+    // 1. Mở thiệp
     window.scrollTo({ top: 0, behavior: "instant" });
     openingScreen.classList.add("is-opening");
     document.body.classList.remove("invitation-closed");
     openInvitation.disabled = true;
 
+    // 2. Phát nhạc ngay khi khách chạm mở thiệp
+    if (audio) {
+        audio.volume = 0.5;
+        audio.loop = true;
+
+        try {
+            await audio.play();
+            playing = true;
+
+            if (musicBtn) {
+                musicBtn.textContent = "Ⅱ";
+            }
+
+            console.log("Nhạc cưới đang phát");
+        } catch (error) {
+            playing = false;
+            console.log("Không thể phát nhạc:", error);
+        }
+    }
+
+    // 3. Hoàn tất hiệu ứng mở thiệp
     window.setTimeout(() => {
         openingScreen.hidden = true;
-        document.querySelector(".cover .btn").focus({ preventScroll: true });
+
+        document.querySelector(".cover .btn")
+            ?.focus({ preventScroll: true });
+
     }, reduceMotion ? 0 : 650);
 });
 
