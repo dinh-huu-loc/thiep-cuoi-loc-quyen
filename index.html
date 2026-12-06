@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#7e1826">
+    <title>Thiệp cưới | Hữu Lộc & Hồng Quyền</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Great+Vibes&family=Playfair+Display:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="invitation-closed">
+    <div class="opening-screen" id="openingScreen">
+        <button class="invitation-card" id="openInvitation" type="button"
+            aria-label="Mở thiệp cưới của Hữu Lộc và Hồng Quyền">
+            <!-- <span class="invitation-card__eyebrow">TRÂN TRỌNG KÍNH MỜI</span> -->
+            <span class="invitation-card__symbol" aria-hidden="true">囍</span>
+            <span class="invitation-card__names">Đinh Hửu Lộc<br><i>&</i><br>Danh Thị Hồng Quyền</span>
+            <span class="invitation-card__divider" aria-hidden="true">✦</span>
+            <span class="invitation-card__date">18 – 20 · 12 · 2026</span>
+            <span class="invitation-card__hint">CHẠM ĐỂ MỞ THIỆP ↓</span>
+        </button>
+    </div>
+
+    <div class="music-button" id="musicButton">
+        <audio id="music" src="assets/wedding.mp3" autoplay loop preload="auto" playsinline>>♫</audio>
+    </div>
+    <header class="cover">
+        <div class="cover-content">
+            <div class="symbol">囍</div>
+            <!-- <p>TRÂN TRỌNG KÍNH MỜI</p> -->
+            <h2 style="font-family: 'Great Vibes'">Đinh Hửu Lộc<br><i>&</i><br>Danh Thị Hồng Quyền</h2>
+            <p>18 – 20 · 12 · 2026</p>
+            <!-- <a class="btn" href="#invitation">MỞ THIỆP CƯỚI</a> -->
+        </div>
+    </header>
+    <main>
+        <section class="section" id="invitation">
+            <p class="kicker">THE WEDDING OF</p>
+            <h2>Ngày chúng mình về chung một nhà</h2>
+            <div class="main-photo"><img src="assets/images/couple-main.jpg" alt="Ảnh cưới"
+                    onerror="this.style.display='none';this.parentElement.classList.add('placeholder')"><span>ĐẶT ẢNH
+                    CƯỚI CHÍNH TẠI ĐÂY</span></div>
+            <div class="names">
+                <div><small>TRƯỞNG NAM</small>
+                    <h3 style="font-family: 'Great Vibes'">Đinh Hửu Lộc</h3>
+                </div><b>&</b>
+                <div><small>TRƯỞNG NỮ</small>
+                    <h3 style="font-family: 'Great Vibes'">Danh Thị Hồng Quyền</h3>
+                </div>
+            </div>
+            <p class="muted">Chúng mình rất mong được đón tiếp bạn trong những ngày vui trọng đại này.</p>
+            <div class="countdown" id="countdown">
+                <div><b id="days">00</b><small>Ngày</small></div>
+                <div><b id="hours">00</b><small>Giờ</small></div>
+                <div><b id="minutes">00</b><small>Phút</small></div>
+                <div><b id="seconds">00</b><small>Giây</small></div>
+            </div>
+        </section>
+        <section class="section tinted">
+            <p class="kicker">WITH THE BLESSINGS OF OUR FAMILIES</p>
+            <h2>Hai bên gia đình</h2>
+            <div class="two">
+                <article>
+                    <p class="kicker">NHÀ TRAI</p>
+                    <h3>Ông: Đinh Hữu Tài</h3>
+                    <h3>Bà: Trần Thị Cúc</h3>
+                    <p>Ấp 6B, Xã Trường Xuân<br>Huyện Tháp Mười, Tỉnh Đồng Tháp</p>
+                </article>
+                <article>
+                    <p class="kicker">NHÀ GÁI</p>
+                    <h3>Ông: Danh Văn Vàng</h3>
+                    <h3>Bà: Thạch Thị Tám</h3>
+                    <p>Ấp Trung Thống, Xã Tuân Tức<br>Huyện Thạnh Trị, Tỉnh Sóc Trăng</p>
+                </article>
+            </div>
+        </section>
+        <section class="section">
+            <div class="paper">
+                <div class="symbol red">囍</div>
+                <p class="kicker">TRÂN TRỌNG BÁO TIN</p>
+                <h2>LỄ TÂN HÔN</h2>
+                <p>Gia đình chúng tôi trân trọng kính mời</p>
+                <div class="script">Quý Gia Đình</div>
+                <p>Đến dự buổi tiệc chung vui cùng gia đình chúng tôi tại</p>
+                <h2>TƯ GIA</h2>
+                <strong>18 – 20 THÁNG 12 NĂM 2026</strong>
+                <p><i>Ba ngày vui của hai gia đình</i></p>
+                <p>Sự hiện diện của Quý Khách là niềm vinh hạnh cho gia đình chúng tôi.</p>
+                <!-- <div class="script">Hửu Lộc & Hồng Quyền</div> -->
+            </div>
+        </section>
+        <section class="section">
+            <p class="kicker">SAVE THE DATE</p>
+            <h2>Địa điểm tổ chức</h2>
+            <div class="two">
+                <article>
+                    <!-- <div class="symbol">⌂</div> -->
+                    <p class="kicker">NHÀ TRAI</p>
+                    <h3>Ngày vui nhà trai</h3>
+                    <p>NHÓM HỌ - 19H, 19.12.2026</p>
+                    <p>ĐÃI TIỆC - 10H, 20.12.2026</p>
+                    <p>Ấp 6B, Xã Trường Xuân, Huyện Tháp Mười, TỉnhĐồng Tháp</p>
+                    <a class="map" target="_blank" rel="noopener"
+                        href="https://goo.gl/maps/q1gJ8fYiENAs93Rb8?g_st=az">MỞ BẢN ĐỒ NHÀ TRAI ↗</a>
+                </article>
+                <article>
+                    <!-- <div class="symbol">⌂</div> -->
+                    <p class="kicker">NHÀ GÁI</p>
+                    <h3>Ngày vui nhà gái</h3>
+                    <p>NHÓM HỌ - 19H, 18.12.2026</p>
+                    <p>ĐÃI TIỆC - 10H, 19.12.2026</p>
+                    <p>Ấp Trung Thống, Xã Tuân Tức, Huyện Thạnh Trị, Tỉnh Sóc Trăng</p>
+                    <a class="map" target="_blank" rel="noopener"
+                        href="https://goo.gl/maps/stod4yCy5GMJsoJv9?g_st=az">MỞ BẢN ĐỒ NHÀ GÁI ↗</a>
+                </article>
+            </div>
+            <!-- <p class="muted">Hãy mở thử hai bản đồ và xác nhận ghim đúng vị trí nhà trước khi gửi thiệp.</p> -->
+        </section>
+        <section class="section">
+            <p class="kicker">OUR MOMENTS</p>
+            <!-- <h2>Album ảnh cưới</h2> -->
+            <!-- <p class="muted">Thay ảnh của hai bạn vào các khung bên dưới.</p> -->
+            <div class="gallery">
+                <div><img src="assets/images/photo-1.jpg" alt="Ảnh 1"></div>
+                <div><img src="assets/images/photo-2.jpg" alt="Ảnh 2" style="object-position: top;"></div>
+                <div><img src="assets/images/photo-3.jpg" alt="Ảnh 3"></div>
+                <div><img src="assets/images/photo-4.jpg" alt="Ảnh 4" style="object-position: center 30%;"></div>
+                <div><img src="assets/images/photo-5.jpg" alt="Ảnh 5"></div>
+                <div><img src="assets/images/photo-6.jpg" alt="Ảnh 6"></div>
+            </div>
+        </section>
+        <section class="section tinted" id="rsvp">
+            <p class="kicker">KINDLY REPLY</p>
+            <h2>Xác nhận tham dự</h2>
+            <p class="muted">Bạn vui lòng xác nhận để gia đình chuẩn bị đón tiếp chu đáo.</p>
+            <form id="rsvpForm"><label>Họ và tên<input name="name" required maxlength="100"
+                        placeholder="Nhập họ tên"></label>
+                <label>Số điện thoại (không bắt buộc)<input name="phone" maxlength="20"
+                        placeholder="Số điện thoại"></label>
+                <label>Bạn có tham dự không?<select name="attendance" required>
+                        <option value="">-- Chọn --</option>
+                        <option value="Có tham dự">Có, tôi sẽ tham dự</option>
+                        <option value="Không tham dự">Rất tiếc, tôi không thể tham dự</option>
+                    </select></label>
+                <label>Số người tham dự<select name="guests">
+                        <option>1</option>
+                        <option>2</option>
+                        <option>3</option>
+                        <option>4</option>
+                        <option>5</option>
+                        <option>6</option>
+                    </select></label>
+                <label>Lời chúc<textarea name="message" rows="4" maxlength="500"
+                        placeholder="Gửi lời chúc..."></textarea></label>
+                <input class="trap" name="website" tabindex="-1" autocomplete="off"><button class="btn"
+                    type="submit">GỬI XÁC NHẬN</button>
+                <p id="formStatus" role="status"></p>
+            </form><small class="muted">Thông tin chỉ được sử dụng để gia đình chuẩn bị đón tiếp khách mời.</small>
+        </section>
+        <section class="section closing">
+            <div class="symbol">囍</div>
+            <p class="kicker">THANK YOU</p>
+            <h2>Rất mong được đón tiếp bạn!</h2>
+            <p>Sự hiện diện của bạn là niềm vui và niềm vinh hạnh của gia đình chúng tôi.</p>
+            <div class="script">Hửu Lộc & Hồng Quyền</div>
+            <p>18 – 20 · 12 · 2026</p>
+        </section>
+    </main><audio id="music" loop>
+        <source src="assets/wedding.mp3" type="audio/mpeg">
+    </audio>
+    <script src="script.js"></script>
+</body>
+
+</html>

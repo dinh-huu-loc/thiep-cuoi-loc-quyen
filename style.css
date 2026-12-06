@@ -1,0 +1,607 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+:root {
+    --red: #7e1826;
+    --dark: #4f101b;
+    --gold: #c9a66b;
+    --cream: #fbf7f0;
+    --ink: #352a27;
+    --muted: #786b64;
+    --line: #e6d8c9;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font: 16px/1.8 "Be Vietnam Pro", sans-serif;
+    overflow-wrap: anywhere;
+}
+
+body.invitation-closed {
+    overflow: hidden;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+h1,
+h2,
+h3 {
+    font-family: "Playfair Display", serif;
+    font-weight: 500;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+h2 {
+    margin: 0 0 20px;
+    font-size: clamp(1.8rem, 5vw, 3rem);
+}
+
+p {
+    margin-top: 0;
+}
+
+.cover {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: clamp(16px, 4vw, 30px);
+    text-align: center;
+    color: white;
+    background:
+        linear-gradient(#300b13a8, #300b13a8),
+        url("assets/images/cover.jpg") center / cover,
+        var(--red);
+}
+
+.cover-content {
+    width: min(100%, 850px);
+    padding: clamp(30px, 6vw, 50px) clamp(16px, 5vw, 40px);
+    border: 1px solid var(--gold);
+}
+
+.cover .symbol,
+.symbol {
+    color: var(--gold);
+    font-size: clamp(2.5rem, 10vw, 4rem);
+    line-height: 1.2;
+}
+
+.cover h2 {
+    margin: 20px 0;
+    font-size: clamp(2rem, 7vw, 4.7rem);
+}
+
+.cover h2 i {
+    color: var(--gold);
+}
+
+.cover p {
+    font-size: clamp(.65rem, 2.5vw, .8rem);
+    letter-spacing: clamp(.06em, 1vw, .16em);
+}
+
+.btn,
+.map {
+    display: inline-block;
+    max-width: 100%;
+    padding: 12px 22px;
+    border: 1px solid var(--gold);
+    background: var(--red);
+    color: white;
+    font-size: .76rem;
+    letter-spacing: .1em;
+    line-height: 1.5;
+    text-align: center;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+}
+
+.cover .btn {
+    background: transparent;
+}
+
+.opening-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: grid;
+    place-items: center;
+    padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+        max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+    background:
+        radial-gradient(ellipse at 50% 42%, #7d2939 0, #4f101b 70%),
+        var(--dark);
+    transition: opacity 650ms ease, visibility 650ms ease;
+}
+
+.opening-screen.is-opening {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.invitation-card {
+    position: relative;
+    isolation: isolate;
+    width: min(82vw, 380px);
+    height: min(72svh, 530px);
+    min-height: min(350px, 62svh);
+    padding: clamp(24px, 6vw, 42px) clamp(18px, 6vw, 36px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid var(--gold);
+    background: linear-gradient(145deg, #fffdf9, #f4e9dc);
+    box-shadow: 0 22px 65px #1d060b70;
+    color: var(--red);
+    text-align: center;
+    cursor: pointer;
+    transform-origin: center;
+    transition: transform 650ms cubic-bezier(.2, .65, .3, 1), opacity 650ms ease;
+}
+
+.invitation-card::before {
+    position: absolute;
+    z-index: -1;
+    inset: 9px;
+    border: 1px solid var(--gold);
+    content: "";
+    pointer-events: none;
+}
+
+.invitation-card:hover {
+    transform: translateY(-5px);
+}
+
+.invitation-card:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 6px;
+}
+
+.is-opening .invitation-card {
+    opacity: 0;
+    transform: translateY(-16px) scale(1.04);
+}
+
+.invitation-card__eyebrow,
+.invitation-card__date,
+.invitation-card__hint {
+    font-size: clamp(.62rem, 2.5vw, .75rem);
+    font-weight: 500;
+    letter-spacing: .16em;
+}
+
+.invitation-card__symbol {
+    color: var(--gold);
+    font-size: clamp(2.6rem, 10vw, 3.8rem);
+    line-height: 1.1;
+}
+
+.invitation-card__names {
+    font: clamp(1.65rem, 6vw, 2.2rem)/1.35 "Great Vibes", cursive;
+}
+
+.invitation-card__names i {
+    color: var(--gold);
+    font: italic 1.25rem "Playfair Display", serif;
+}
+
+.invitation-card__divider {
+    color: var(--gold);
+    font-size: 1rem;
+}
+
+.invitation-card__date {
+    line-height: 1.9;
+}
+
+.invitation-card__hint {
+    color: var(--muted);
+    font-size: .62rem;
+}
+
+.section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: clamp(52px, 8vw, 80px) clamp(16px, 4vw, 22px);
+    text-align: center;
+}
+
+.kicker {
+    color: var(--gold);
+    font-size: clamp(.62rem, 2vw, .7rem);
+    font-weight: 600;
+    letter-spacing: clamp(.1em, 2vw, .22em);
+}
+
+.main-photo {
+    width: min(100%, 700px);
+    height: clamp(250px, 55vw, 430px);
+    margin: 30px auto;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: #eaded1;
+}
+
+.main-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.main-photo span {
+    display: none;
+    padding: 12px;
+    color: #765d4e;
+    font-size: .75rem;
+    letter-spacing: .12em;
+}
+
+.main-photo.placeholder span {
+    display: block;
+}
+
+.names {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 35px;
+    margin: 30px 0;
+}
+
+.names > div {
+    min-width: 0;
+    flex: 0 1 36%;
+}
+
+.names h3 {
+    margin: 5px 0;
+    color: var(--red);
+    font-size: clamp(1.35rem, 4vw, 1.8rem);
+}
+
+.names small {
+    color: var(--muted);
+    letter-spacing: .15em;
+}
+
+.names > b {
+    flex: 0 0 auto;
+    color: var(--gold);
+    font: italic 2rem "Playfair Display", serif;
+}
+
+.muted {
+    color: var(--muted);
+    font-size: .9rem;
+}
+
+.countdown {
+    width: min(100%, 470px);
+    margin: 35px auto;
+    display: flex;
+    justify-content: center;
+    gap: clamp(5px, 2vw, 12px);
+    
+}
+
+.countdown div {
+    min-width: 0;
+    flex: 1 1 0;
+    padding: 12px 6px;
+    border: 1px solid var(--line);
+    background:
+        linear-gradient(#300b13a8, #300b13a8),
+        url("assets/images/cover.jpg") center / cover,
+        var(--red);
+}
+
+.countdown b {
+    display: block;
+    /* color: var(--red); */
+    color: white;
+    font: clamp(1.4rem, 6vw, 2rem)/1.3 "Great Vibes", serif;
+}
+
+.countdown small {
+    /* color: var(--muted); */
+    color: white;
+    font: clamp(0.8rem, 6vw, 1.4rem)/1.3 "Great Vibes", serif;
+    /* font-size: clamp(.62rem, 2.5vw, .7rem); */
+}
+
+.tinted {
+    max-width: none;
+    background: #f2e9df;
+}
+
+.two {
+    width: min(100%, 950px);
+    margin: 30px auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 24px;
+}
+
+.two article {
+    min-width: 0;
+    padding: clamp(22px, 4vw, 30px) clamp(16px, 3vw, 20px);
+    border: 1px solid var(--line);
+    background: white;
+}
+
+.two h3 {
+    font-size: clamp(1.05rem, 3vw, 1.15rem);
+}
+
+.paper {
+    width: min(100%, 720px);
+    margin: 0 auto;
+    padding: clamp(26px, 6vw, 38px) clamp(14px, 5vw, 32px);
+    border: 7px double var(--red);
+    outline: 1px solid var(--gold);
+    outline-offset: 5px;
+    background: #fffdf9;
+}
+
+.paper h2 {
+    color: var(--red);
+}
+
+.paper .red {
+    color: var(--red);
+}
+
+.script {
+    margin: 14px 0;
+    color: var(--red);
+    font: clamp(1.8rem, 7vw, 2.4rem)/1.35 "Great Vibes", cursive;
+    overflow-wrap: anywhere;
+}
+
+.map {
+    margin-top: 15px;
+}
+
+.gallery {
+    margin-top: 30px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.gallery div {
+    min-width: 0;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: #eaded1;
+}
+
+.gallery img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+form {
+    width: min(100%, 600px);
+    margin: 30px auto;
+    display: grid;
+    gap: 14px;
+    text-align: left;
+}
+
+label {
+    display: block;
+    font-size: .85rem;
+}
+
+input,
+select,
+textarea {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    margin-top: 6px;
+    padding: 13px;
+    border: 1px solid var(--line);
+    border-radius: 0;
+    background: #fffdf9;
+    color: var(--ink);
+    font: inherit;
+}
+
+textarea {
+    resize: vertical;
+}
+
+form .btn {
+    width: 100%;
+}
+
+#formStatus {
+    min-height: 24px;
+    color: var(--red);
+    text-align: center;
+}
+
+.trap {
+    position: absolute;
+    left: -9999px;
+}
+
+.closing {
+    max-width: none;
+    background: var(--dark);
+    color: white;
+}
+
+.closing h2 {
+    color: white;
+}
+
+.closing .script {
+    color: var(--gold);
+}
+
+.music-button {
+    position: fixed;
+    top: max(16px, env(safe-area-inset-top));
+    right: max(16px, env(safe-area-inset-right));
+    z-index: 5;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: white;
+    color: var(--red);
+    box-shadow: 0 3px 15px #0002;
+    cursor: pointer;
+}
+
+.reveal-item {
+    opacity: 0;
+    transform: translateY(20px);
+    transition:
+        opacity 650ms ease,
+        transform 650ms cubic-bezier(.2, .65, .3, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal-item.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (max-width: 700px) {
+    .two {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .countdown div {
+        padding: 9px 4px;
+    }
+}
+
+@media (max-width: 480px) {
+    .section {
+        padding-right: 16px;
+        padding-left: 16px;
+    }
+
+    .cover-content {
+        padding-right: 14px;
+        padding-left: 14px;
+    }
+
+    .names {
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .names > div {
+        flex-basis: auto;
+        width: 100%;
+    }
+
+    .names > b {
+        font-size: 1.5rem;
+        line-height: 1;
+    }
+
+    .main-photo {
+        height: clamp(230px, 80vw, 340px);
+    }
+
+    .paper {
+        border-width: 5px;
+        outline-offset: 4px;
+    }
+
+    .gallery div {
+        aspect-ratio: 1 / 1;
+    }
+
+    .music-button {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+@media (max-width: 350px) {
+    .cover {
+        padding: 12px;
+    }
+
+    .cover h2 {
+        font-size: 1.8rem;
+    }
+
+    .section {
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+
+    .countdown {
+        gap: 4px;
+    }
+
+    .countdown div {
+        padding-right: 2px;
+        padding-left: 2px;
+    }
+
+    .btn,
+    .map {
+        padding: 11px 12px;
+        font-size: .7rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .reveal-item {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .opening-screen,
+    .invitation-card {
+        transition: none;
+    }
+
+    .invitation-card:hover,
+    .is-opening .invitation-card {
+        transform: none;
+    }
+}
