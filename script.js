@@ -57,18 +57,18 @@ async function autoPlayMusic() {
 }
 
 // Khi khách bấm nút nhạc
-musicBtn.addEventListener("click", async () => {
-    if (playing) {
-        audio.pause();
-        playing = false;
-        userPaused = true;
-    } else {
-        userPaused = false;
-        await autoPlayMusic();
-    }
+// musicBtn.addEventListener("click", async () => {
+//     if (playing) {
+//         audio.pause();
+//         playing = false;
+//         userPaused = true;
+//     } else {
+//         userPaused = false;
+//         await autoPlayMusic();
+//     }
 
-    updateButton();
-});
+//     updateButton();
+// });
 
 // Thử phát ngay khi trang tải xong
 if (document.readyState === "loading") {
