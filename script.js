@@ -15,7 +15,7 @@ openInvitation.addEventListener("click", async () => {
     openInvitation.disabled = true;
 
     // Phát nhạc ngay khi chạm mở thiệp
-    audio.volume = 0.5;
+    audio.volume = 0.7;
     audio.loop = true;
 
     try {
